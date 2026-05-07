@@ -1,0 +1,167 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Fraunces:wght@400;700;900&family=JetBrains+Mono:wght@400;500&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --night-950: #07070f;
+  --night-900: #0e0e1e;
+  --night-800: #1a1a30;
+  --night-700: #2a2a4a;
+  --night-600: #3e3e62;
+  --night-400: #6e6e96;
+  --night-200: #c2c2d5;
+  --aurora-purple: #9b5de5;
+  --aurora-pink: #f15bb5;
+  --aurora-cyan: #00bbf9;
+  --aurora-green: #00f5d4;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top, rgba(155, 93, 229, 0.12), transparent 22%),
+    radial-gradient(
+      circle at bottom right,
+      rgba(0, 187, 249, 0.08),
+      transparent 18%
+    ),
+    var(--night-950);
+  color: var(--night-200);
+  font-family: "DM Sans", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 5px;
+}
+::-webkit-scrollbar-track {
+  background: var(--night-900);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--night-600);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--night-400);
+}
+
+/* Typing dots animation */
+.typing-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--aurora-cyan);
+  display: inline-block;
+  animation: typingBounce 1.2s ease-in-out infinite;
+}
+.typing-dot:nth-child(1) {
+  animation-delay: 0s;
+}
+.typing-dot:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.typing-dot:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes typingBounce {
+  0%,
+  80%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.5;
+  }
+  40% {
+    transform: translateY(-6px);
+    opacity: 1;
+  }
+}
+
+/* Gradient text */
+.gradient-text {
+  background: linear-gradient(135deg, var(--aurora-purple), var(--aurora-cyan));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Glow effects */
+.glow-purple {
+  box-shadow: 0 0 20px rgba(155, 93, 229, 0.3);
+}
+.glow-cyan {
+  box-shadow: 0 0 20px rgba(0, 187, 249, 0.2);
+}
+
+/* Message animation */
+.message-enter {
+  animation: slideUp 0.25s ease-out;
+}
+
+/* Reaction button */
+.reaction-btn {
+  transition:
+    transform 0.15s ease,
+    background 0.15s ease;
+}
+.reaction-btn:hover {
+  transform: scale(1.15);
+}
+.reaction-btn.active {
+  background: rgba(155, 93, 229, 0.25);
+  border-color: var(--aurora-purple);
+}
+
+/* Connection status bar */
+.status-bar {
+  transition: all 0.3s ease;
+}
+
+/* Room sidebar active state */
+.room-item.active {
+  background: linear-gradient(
+    90deg,
+    rgba(155, 93, 229, 0.2),
+    rgba(0, 187, 249, 0.1)
+  );
+  border-left: 3px solid var(--aurora-purple);
+}
+
+/* Message bubble hover */
+.message-bubble:hover .message-actions {
+  opacity: 1;
+}
+.message-actions {
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+/* Input glow on focus */
+.chat-input:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(155, 93, 229, 0.4);
+}
+
+/* Avatar gradient */
+.avatar {
+  background: linear-gradient(135deg, var(--aurora-purple), var(--aurora-pink));
+}
+
+/* Noise overlay */
+.noise-bg::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.5;
+}
