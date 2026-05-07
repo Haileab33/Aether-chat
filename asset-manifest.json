@@ -1,0 +1,13 @@
+{
+  "files": {
+    "main.css": "/Aether-chat/static/css/main.bdf9eef5.css",
+    "main.js": "/Aether-chat/static/js/main.ecc7a378.js",
+    "index.html": "/Aether-chat/index.html",
+    "main.bdf9eef5.css.map": "/Aether-chat/static/css/main.bdf9eef5.css.map",
+    "main.ecc7a378.js.map": "/Aether-chat/static/js/main.ecc7a378.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.bdf9eef5.css",
+    "static/js/main.ecc7a378.js"
+  ]
+}
